@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Wonder Arcade</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-screen" id="menuView">
+    <header class="app-header">
+      <div class="app-logo">
+        <div class="logo-icon">★</div>
+        <div>
+          <p>THE GAMES COLLECTION</p>
+          <h1>Wonder Arcade</h1>
+        </div>
+      </div>
+      <div class="player-badge"><span>⚡</span><strong>Player 1</strong></div>
+    </header>
+
+    <section class="menu-hero">
+      <div>
+        <p class="menu-kicker">WELCOME TO THE ARCADE</p>
+        <h2>Choose your game!</h2>
+      </div>
+      <div class="game-count"><strong>1</strong><span>games ready</span></div>
+    </section>
+
+    <section class="game-library" aria-label="Game library">
+      <article class="game-card featured">
+        <div class="card-art button-art">
+          <div class="mini-grid"></div>
+          <button type="button" tabindex="-1">CLICK ME</button>
+          <span class="speed-lines">✦ ✦ ✦</span>
+        </div>
+        <div class="card-info">
+          <span class="game-number">01</span>
+          <div>
+            <p>IMPOSSIBLE CHALLENGE</p>
+            <h3>Catch the Button</h3>
+          </div>
+          <button class="play-button" id="playButton" type="button">Play <span>▶</span></button>
+        </div>
+      </article>
+
+      <article class="game-card featured tycoon-card">
+        <div class="card-art crypto-art">
+          <div class="coin-stack">₿</div>
+          <div class="coin-shadow"></div>
+          <div class="crypto-label">+ $0.10 / 10 SEC</div>
+        </div>
+        <div class="card-info">
+          <span class="game-number">02</span>
+          <div>
+            <p>CRYPTO TYCOON</p>
+            <h3>Bitcoin Basement</h3>
+          </div>
+          <button class="play-button" id="playTycoonButton" type="button">Play <span>▶</span></button>
+        </div>
+      </article>
+
+      <article class="game-card locked">
+        <div class="card-art mystery-art">
+          <div class="mystery-icon">?</div>
+        </div>
+        <div class="card-info">
+          <span class="game-number">03</span>
+          <div>
+            <p>NEW ADVENTURE</p>
+            <h3>Coming Soon</h3>
+          </div>
+          <button class="play-button" type="button" disabled>Locked 🔒</button>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <main class="game-shell hidden" id="gameView">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">IMPOSSIBLE CHALLENGE</p>
+        <h1>Catch the Button</h1>
+      </div>
+      <div class="game-actions">
+        <button class="back-button" id="backButton" type="button">← Arcade</button>
+        <button class="reset-button" id="resetButton" type="button" aria-label="Reset game">
+          <span>↻</span> Reset
+        </button>
+      </div>
+    </header>
+
+    <section class="stats" aria-label="Game statistics">
+      <div class="stat"><span class="stat-label">Tries</span><strong id="tries">0</strong></div>
+      <div class="stat"><span class="stat-label">Escapes</span><strong id="escapes">0</strong></div>
+      <div class="stat"><span class="stat-label">Time</span><strong id="timer">00:00</strong></div>
+    </section>
+
+    <section class="arena" id="arena" aria-label="Game area">
+      <div class="grid"></div>
+      <div class="progress-wrap">
+        <div class="progress-label"><span>Catch progress</span><strong id="progressText">0%</strong></div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
+      <button class="target-button" id="targetButton" type="button">
+        <span id="buttonText">CLICK ME</span>
+        <span class="button-spark">✦</span>
+      </button>
+
+      <div class="taunt" id="taunt">Too slow! 😜</div>
+
+      <div class="win-card" id="winCard" aria-live="polite">
+        <div class="win-icon">🏆</div>
+        <p class="win-kicker">IMPOSSIBLE COMPLETE</p>
+        <h2>You caught me!</h2>
+        <p id="winDetails">It took 12 tries.</p>
+        <button id="playAgainButton" type="button">Play Again</button>
+      </div>
+    </section>
+
+    <section class="defense-bar" aria-label="Button defenses">
+      <span class="defense-title">Button defenses</span>
+      <div class="defense-list">
+        <div class="defense" id="swordDefense"><span>⚔️</span><strong>Sword</strong></div>
+        <div class="defense" id="shieldDefense"><span>🛡️</span><strong>Shield</strong></div>
+        <div class="defense" id="copyDefense"><span>📋</span><strong>Copy</strong></div>
+      </div>
+
+      <div class="orbital-control">
+        <span class="defense-status" id="defenseStatus">Sword ready</span>
+
+        <button type="button" id="orbitalButton" disabled>
+          <span>☄️</span>
+          <strong>Orbital Strike</strong>
+        </button>
+        <span id="orbitalCharge">Locked</span>
+      </div>
+    </section>
+
+    <footer>
+      <span>Touch to trigger defenses</span>
+      <span class="dot">•</span>
+      <span>Focus on each click</span>
+      <span class="dot">•</span>
+      <span>Find the real button</span>
+    </footer>
+  </main>
+
+  <main class="tycoon-shell hidden" id="tycoonView">
+    <header class="tycoon-header">
+      <div class="tycoon-brand">
+        <div class="bitcoin-logo">₿</div>
+        <div>
+          <p>CRYPTO TYCOON</p>
+          <h1>Bitcoin Basement</h1>
+        </div>
+      </div>
+      <button class="back-button" id="backTycoonButton" type="button">← Arcade</button>
+    </header>
+
+    <section class="money-panel">
+      <div>
+        <span>YOUR BALANCE</span>
+        <strong id="tycoonMoney">$0.10</strong>
+      </div>
+      <div class="income-pill">
+        <span>Income</span>
+        <strong id="tycoonIncome">+$0.10 / 10 sec</strong>
+      </div>
+    </section>
+
+    <section class="tycoon-content">
+      <div class="house-stage">
+        <div class="stage-sky">
+          <div class="cloud cloud-one"></div>
+          <div class="cloud cloud-two"></div>
+        </div>
+        <div class="house-wrap" id="houseWrap">
+          <div class="house-roof"></div>
+          <div class="house-body">
+            <div class="house-window"></div>
+            <div class="house-door"></div>
+          </div>
+        </div>
+        <div class="stage-ground">
+          <div class="grass-line"></div>
+          <div class="coin-fly" id="coinFly">₿</div>
+        </div>
+        <div class="income-progress">
+          <span id="incomeProgressLabel">Next payment</span>
+          <div class="income-track"><div id="incomeProgressFill"></div></div>
+        </div>
+      </div>
+
+      <aside class="upgrade-panel">
+        <div class="upgrade-heading">
+          <p>UPGRADE SHOP</p>
+          <h2>Build your life</h2>
+        </div>
+
+        <article class="upgrade-card">
+          <div class="upgrade-icon house-icon">⌂</div>
+          <div class="upgrade-details">
+            <div class="upgrade-name"><strong>House</strong><span id="houseLevel">LV. 1</span></div>
+            <p id="houseStatus">Homeless • $0.10 income</p>
+            <div class="level-track"><div id="houseLevelFill"></div></div>
+          </div>
+          <button class="upgrade-button" id="houseUpgrade" type="button">
+            <span>Upgrade</span><strong id="houseCost">$0.50</strong>
+          </button>
+        </article>
+
+        <article class="upgrade-card locked-upgrade" id="moneyUpgradeCard">
+          <div class="upgrade-icon money-icon">$</div>
+          <div class="upgrade-details">
+            <div class="upgrade-name"><strong>Money</strong><span id="moneyLevel">LOCKED</span></div>
+            <p id="moneyStatus">Unlock at House Lv. 10</p>
+            <div class="level-track"><div id="moneyLevelFill"></div></div>
+          </div>
+          <button class="upgrade-button" id="moneyUpgrade" type="button" disabled>
+            <span id="moneyButtonLabel">Locked</span><strong id="moneyCost">—</strong>
+          </button>
+        </article>
+
+        <div class="next-reward" id="nextReward">
+          <span>🏠</span>
+          <div><strong>Next house reward</strong><p>Old Wooden House at Level 10</p></div>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
